@@ -1,88 +1,39 @@
 <!doctype html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Min löneplan</title>
-<link rel="manifest" href="manifest.json">
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Min löneplan</title><link rel="manifest" href="manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--card:#151f31;--muted:#9eacc2;--text:#f4f7fb;--accent:#70d6a5;--line:#2b3a51}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101827,#0b1220);color:var(--text);font:16px system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-main{max-width:620px;margin:auto;padding:20px 0 40px}h1{font-size:27px;margin:6px 0}p{color:var(--muted);line-height:1.45;margin:6px 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}.card h2{font-size:17px;margin:0 0 12px}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:11px 0}.field label{font-size:14px;color:#d9e2ef;flex:1}.field input{width:128px;background:#0d1727;color:white;border:1px solid #3a4b64;border-radius:10px;padding:11px;text-align:right;font-size:16px}.money{font-weight:700;font-variant-numeric:tabular-nums}.result{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);gap:12px}.result:last-child{border:0}.big{font-size:25px;color:var(--accent);font-weight:800}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;background:var(--accent);color:#082016;font-size:14px}button.secondary{background:#26364d;color:#eef4fb}button.danger{background:#4b2932;color:#ffdce2}.history-item{padding:10px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.pill{display:inline-block;background:#203d35;color:#a8f0cb;padding:4px 8px;border-radius:99px;font-size:12px;margin-top:8px}
-</style>
-</head>
-<body><main>
-<h1>Min löneplan</h1>
-<p>Fyll i nettolönerna. Alla summor och fördelningar räknas om automatiskt.</p>
-<section class="card">
-<h2>1. Månadens löner (efter skatt)</h2>
-<div class="field"><label for="yilport">Yilport – nettolön (kr)</label><input id="yilport" type="number" min="0" step="100" inputmode="decimal" value="0"></div>
-<div class="field"><label for="krim">Kriminalvården – nettolön (kr)</label><input id="krim" type="number" min="0" step="100" inputmode="decimal" value="0"></div>
-<div class="muted">Hela nettolönen från Kriminalvården går automatiskt till sparande.</div>
-</section>
-<section class="card">
-<h2>2. Yilports fördelning</h2>
-<div class="field"><label>Hyra</label><span class="money">4 500 kr</span></div>
-<div class="field"><label>Mobil</label><span class="money">1 500 kr</span></div>
-<div class="field"><label>Mat</label><span class="money">2 500 kr</span></div>
-<div class="field"><label>Gym</label><span class="money">399 kr</span></div>
-<div class="field"><label>El</label><span class="money">400 kr</span></div>
-<div class="field"><label>Internet</label><span class="money">400 kr</span></div>
-<div class="field"><label>Bil</label><span class="money">2 000 kr</span></div>
-<div class="field"><label>Småutgifter</label><span class="money">1 500 kr</span></div>
-<div class="field"><label>Sparande från Yilport</label><span class="money">7 000 kr</span></div>
-<div class="field"><label>Resor</label><span class="money">1 000 kr</span></div>
-</section>
-<section class="card">
-<h2>3. Automatisk sammanställning</h2>
-<div class="result"><span>Totala fasta kostnader</span><strong id="costs">11 699 kr</strong></div>
-<div class="result"><span>Övrigt + resor</span><strong>2 500 kr</strong></div>
-<div class="result"><span>Sparande från Yilport</span><strong>7 000 kr</strong></div>
-<div class="result"><span>Sparande från Kriminalvården</span><strong id="krimSave">0 kr</strong></div>
-<div class="result"><span>Totalt sparande denna månad</span><strong class="big" id="totalSave">7 000 kr</strong></div>
-<div class="result"><span>Kvar av Yilport efter planerade poster</span><strong id="left">−1 kr</strong></div>
-<div class="result"><span>Total nettolön</span><strong id="income">0 kr</strong></div>
-<div class="pill" id="status">Ange dina löner för att se din plan</div>
-</section>
-<section class="card">
-<h2>4. Spara månadens resultat</h2>
-<div class="field"><label for="month">Månad</label><input id="month" type="month"></div>
-<div class="actions"><button id="save">Spara månad</button><button class="secondary" id="csv">Exportera historik (CSV)</button></div>
-<div id="history" class="muted" style="margin-top:12px">Ingen sparad historik ännu.</div>
-</section>
-<section class="card">
-<h2>Din plan</h2>
-<p class="muted">Beloppen är förinställda enligt din budget. Sparad historik ligger på den här enheten och synkas inte automatiskt mellan olika telefoner eller webbläsare.</p>
-<button class="secondary" id="reset">Rensa sparad historik</button>
-</section>
+:root{color-scheme:dark;--bg:#0b1220;--card:#151f31;--muted:#9eacc2;--text:#f4f7fb;--accent:#70d6a5;--line:#2b3a51}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101827,#0b1220);color:var(--text);font:16px system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 15px env(safe-area-inset-bottom)}main{max-width:640px;margin:auto;padding:20px 0 42px}h1{font-size:27px;margin:6px 0}h2{font-size:17px;margin:0 0 12px}p{color:var(--muted);line-height:1.45}.tabs{display:flex;gap:8px;margin:18px 0}.tab{flex:1;background:#26364d;color:#eef4fb}.tab.active{background:var(--accent);color:#082016}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0}.field label{font-size:14px;color:#d9e2ef;flex:1}.field input{width:125px;min-width:0;background:#0d1727;color:white;border:1px solid #3a4b64;border-radius:10px;padding:10px;text-align:right;font-size:16px}.money{font-weight:700;font-variant-numeric:tabular-nums}.result{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);gap:12px}.result:last-child{border:0}.big{font-size:25px;color:var(--accent);font-weight:800}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;background:var(--accent);color:#082016;font-size:14px}button.secondary{background:#26364d;color:#eef4fb}button.danger{background:#4b2932;color:#ffdce2}.pill{display:inline-block;background:#203d35;color:#a8f0cb;padding:5px 9px;border-radius:99px;font-size:12px;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#0d1727;border:1px solid var(--line);border-radius:13px;padding:12px}.metric .v{font-size:20px;font-weight:800;margin-top:4px}.barrow{display:grid;grid-template-columns:85px 1fr 74px;gap:8px;align-items:center;margin:12px 0;font-size:13px}.track{height:10px;border-radius:99px;background:#29384e;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:99px}.history-item{padding:10px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.hidden{display:none!important}.hint{background:#0d1727;border-radius:12px;padding:12px;color:#d8e5f4;font-size:14px;line-height:1.45}
+</style></head><body><main>
+<h1>Min löneplan</h1><p>Din personliga överblick över lön, utgifter och sparande.</p>
+<nav class="tabs"><button class="tab active" id="tabPlan">Löneplan</button><button class="tab" id="tabOverview">Sparöverblick</button></nav>
+<div id="planPage">
+<section class="card"><h2>1. Månadens löner (efter skatt)</h2><div class="field"><label for="yilport">Yilport – nettolön (kr)</label><input id="yilport" type="number" min="0" step="100" inputmode="decimal" value="0"></div><div class="field"><label for="krim">Kriminalvården – nettolön (kr)</label><input id="krim" type="number" min="0" step="100" inputmode="decimal" value="0"></div><div class="muted">Hela nettolönen från Kriminalvården går till sparande.</div></section>
+<section class="card"><h2>2. Planerad fördelning från Yilport</h2><div class="field"><label>Hyra</label><span class="money">4 500 kr</span></div><div class="field"><label>Mobil</label><span class="money">1 500 kr</span></div><div class="field"><label>Mat</label><span class="money">2 500 kr</span></div><div class="field"><label>Gym</label><span class="money">399 kr</span></div><div class="field"><label>El</label><span class="money">400 kr</span></div><div class="field"><label>Internet</label><span class="money">400 kr</span></div><div class="field"><label>Bil</label><span class="money">2 000 kr</span></div><div class="field"><label>Småutgifter</label><span class="money">1 500 kr</span></div><div class="field"><label>Sparande från Yilport</label><span class="money">7 000 kr</span></div><div class="field"><label>Resor</label><span class="money">1 000 kr</span></div></section>
+<section class="card"><h2>3. Månadens sammanställning</h2><div class="result"><span>Fasta kostnader</span><strong id="costs">11 699 kr</strong></div><div class="result"><span>Småutgifter + resor</span><strong>2 500 kr</strong></div><div class="result"><span>Sparande från Yilport</span><strong>7 000 kr</strong></div><div class="result"><span>Sparande från Kriminalvården</span><strong id="krimSave">0 kr</strong></div><div class="result"><span>Totalt sparande</span><strong class="big" id="totalSave">7 000 kr</strong></div><div class="result"><span>Kvar av Yilport efter planen</span><strong id="left">−1 kr</strong></div><div class="result"><span>Total nettolön</span><strong id="income">0 kr</strong></div><div class="pill" id="status">Ange dina löner för att se din plan</div></section>
+<section class="card"><h2>4. Registrera verkliga utgifter</h2><p class="muted">Fyll i vad du faktiskt spenderade den här månaden. Då kan överblicken visa var du kan spara mer.</p><div id="expenseInputs"></div><div class="result"><span>Summa faktiska utgifter</span><strong id="actualTotal">0 kr</strong></div><div class="field"><label for="month">Månad</label><input id="month" type="month"></div><div class="actions"><button id="save">Spara månad</button><button class="secondary" id="csv">Exportera CSV</button></div></section>
+</div>
+<div id="overviewPage" class="hidden">
+<section class="card"><h2>Din sparöverblick</h2><p class="muted">Sammanställning av de månader du har sparat i appen.</p><div class="grid"><div class="metric"><div class="muted">Totalt sparat</div><div class="v" id="allSavings">0 kr</div></div><div class="metric"><div class="muted">Snitt per månad</div><div class="v" id="avgSavings">0 kr</div></div><div class="metric"><div class="muted">Senaste sparmånad</div><div class="v" id="lastSaving">–</div></div><div class="metric"><div class="muted">Sparandel senaste månaden</div><div class="v" id="savingRate">–</div></div></div></section>
+<section class="card"><h2>Sparande månad för månad</h2><div id="savingsChart" class="muted">Spara din första månad för att se diagrammet.</div></section>
+<section class="card"><h2>Utgifter – vad kan förbättras?</h2><div id="expenseAnalysis" class="muted">Registrera dina faktiska utgifter när du sparar en månad, så visas analysen här.</div></section>
+<section class="card"><h2>Tidigare månader</h2><div id="history" class="muted">Ingen sparad historik ännu.</div><div class="actions" style="margin-top:12px"><button class="secondary" id="csv2">Exportera historik (CSV)</button><button class="danger" id="reset">Rensa historik</button></div></section>
+<div class="hint">Tips: Spara varje månad med dina faktiska utgifter. Då blir jämförelsen mer träffsäker och du ser om exempelvis mat, mobil eller småköp ökar.</div>
+</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const fmt=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}).format(Math.round(n))+' kr';
-const fixed=4500+1500+2500+399+400+400+2000;
-const extras=1500+1000, yilportPlan=fixed+extras+7000;
-function calc(){
- const y=Math.max(0,Number($('yilport').value)||0), k=Math.max(0,Number($('krim').value)||0);
- const left=y-yilportPlan, total=y+k;
- $('costs').textContent=fmt(fixed); $('krimSave').textContent=fmt(k);
- $('totalSave').textContent=fmt(7000+k); $('left').textContent=fmt(left);
- $('income').textContent=fmt(total);
- $('status').textContent=left>=0?'Budgeten går ihop – beloppet kvar är tillgängligt för extra sparande eller övrigt.':'Planen är högre än Yilports nettolön med '+fmt(-left)+'. Justera utgifter eller sparande.';
- $('status').style.background=left>=0?'#203d35':'#4b2932'; $('status').style.color=left>=0?'#a8f0cb':'#ffdce2';
-}
-function getHistory(){try{return JSON.parse(localStorage.getItem('loneplan_history')||'[]')}catch(e){return[]}}
-function render(){
- const h=getHistory(); $('history').innerHTML=h.length?h.slice().reverse().map(x=>`<div class="history-item"><strong>${x.month}</strong><br><span class="muted">Yilport ${fmt(x.y)} · Kriminalvården ${fmt(x.k)} · Sparande ${fmt(x.s)}</span></div>`).join(''):'Ingen sparad historik ännu.';
-}
-['yilport','krim'].forEach(id=>$(id).addEventListener('input',calc));
-$('month').value=new Date().toISOString().slice(0,7);
-$('save').onclick=()=>{const h=getHistory(), month=$('month').value||new Date().toISOString().slice(0,7);const entry={month,y:Number($('yilport').value)||0,k:Number($('krim').value)||0,s:7000+(Number($('krim').value)||0)};const i=h.findIndex(x=>x.month===month);if(i>=0)h[i]=entry;else h.push(entry);localStorage.setItem('loneplan_history',JSON.stringify(h));render();};
-$('csv').onclick=()=>{const h=getHistory();if(!h.length){alert('Det finns ingen historik att exportera.');return;}const rows=[['Månad','Yilport netto','Kriminalvården netto','Totalt sparande'],...h.map(x=>[x.month,x.y,x.k,x.s])];const csv=rows.map(r=>r.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='min-loneplan-historik.csv';a.click();URL.revokeObjectURL(a.href);};
-$('reset').onclick=()=>{if(confirm('Vill du radera all sparad historik på den här enheten?')){localStorage.removeItem('loneplan_history');render();}};
-calc();render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');
-</script>
-</body></html>
+const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}).format(Math.round(n))+' kr';
+const categories=[['Hyra',4500],['Mobil',1500],['Mat',2500],['Gym',399],['El',400],['Internet',400],['Bil',2000],['Småutgifter',1500],['Resor',1000]];
+const fixed=11699,plannedOther=2500,yilportPlan=21199;
+function history(){try{return JSON.parse(localStorage.getItem('loneplan_history')||'[]')}catch(e){return[]}}
+function expenseUI(){ $('expenseInputs').innerHTML=categories.map(([n,v],i)=>`<div class="field"><label for="exp${i}">${n} (faktiskt)</label><input id="exp${i}" type="number" min="0" step="50" inputmode="decimal" placeholder="${v}"></div>`).join('');categories.forEach((_,i)=>$('exp'+i).addEventListener('input',actualSum));}
+function actualValues(){return Object.fromEntries(categories.map(([n],i)=>[n,Math.max(0,Number($('exp'+i).value)||0)]))}
+function actualSum(){const total=Object.values(actualValues()).reduce((a,b)=>a+b,0);$('actualTotal').textContent=fmt(total)}
+function calc(){const y=Math.max(0,Number($('yilport').value)||0),k=Math.max(0,Number($('krim').value)||0),left=y-yilportPlan;$('costs').textContent=fmt(fixed);$('krimSave').textContent=fmt(k);$('totalSave').textContent=fmt(7000+k);$('left').textContent=fmt(left);$('income').textContent=fmt(y+k);$('status').textContent=left>=0?'Budgeten går ihop. Beloppet kvar kan användas till extra sparande eller övrigt.':'Planen överstiger Yilports nettolön med '+fmt(-left)+'. Se över utgifter eller sparande.';$('status').style.background=left>=0?'#203d35':'#4b2932';$('status').style.color=left>=0?'#a8f0cb':'#ffdce2'}
+function saveMonth(){const h=history(),month=$('month').value||new Date().toISOString().slice(0,7),y=Number($('yilport').value)||0,k=Number($('krim').value)||0,expenses=actualValues(),hasActual=Object.values(expenses).some(v=>v>0);const e={month,y,k,s:7000+k,expenses:hasActual?expenses:null,totalIncome:y+k};const i=h.findIndex(x=>x.month===month);if(i>=0)h[i]=e;else h.push(e);h.sort((a,b)=>a.month.localeCompare(b.month));localStorage.setItem('loneplan_history',JSON.stringify(h));renderOverview();alert('Månaden har sparats!')}
+function renderOverview(){const h=history(),sum=h.reduce((a,x)=>a+(Number(x.s)||0),0),avg=h.length?sum/h.length:0,last=h[h.length-1];$('allSavings').textContent=fmt(sum);$('avgSavings').textContent=h.length?fmt(avg):'0 kr';$('lastSaving').textContent=last?last.month:'–';$('savingRate').textContent=last&&last.totalIncome?Math.round((last.s/last.totalIncome)*100)+'%':'–';
+const recent=h.slice(-6);$('savingsChart').innerHTML=recent.length?recent.map(x=>{const max=Math.max(1,...recent.map(a=>Number(a.s)||0));const pct=Math.max(2,(Number(x.s)||0)/max*100);return `<div class="barrow"><span>${x.month}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><strong>${fmt(x.s||0)}</strong></div>`}).join(''):'Spara din första månad för att se diagrammet.';
+const records=h.filter(x=>x.expenses&&Object.values(x.expenses).some(v=>v>0));if(!records.length){$('expenseAnalysis').textContent='Det finns ännu inga registrerade faktiska utgifter. Fyll i utgifterna i Löneplan och spara månaden för att få personliga förbättringsförslag.'}else{const latest=records[records.length-1],prev=records.length>1?records[records.length-2]:null;const lines=categories.map(([name,budget])=>{const v=Number(latest.expenses[name])||0;const delta=prev?(v-(Number(prev.expenses[name])||0)):null;return {name,budget,v,delta}}).sort((a,b)=>b.v-a.v);let out='<p class="muted">Senast registrerade månad: '+latest.month+'. Största faktiska utgifter:</p>';out+=lines.filter(x=>x.v>0).slice(0,5).map(x=>`<div class="barrow"><span>${x.name}</span><div class="track"><div class="fill" style="width:${Math.min(100,x.v/Math.max(1,lines[0].v)*100)}%"></div></div><strong>${fmt(x.v)}</strong></div>`).join('');const overs=lines.filter(x=>x.v>x.budget);if(overs.length){out+='<p><strong>Här kan du se över kostnaderna:</strong></p><ul>'+overs.map(x=>`<li>${x.name}: ${fmt(x.v-x.budget)} över din planerade nivå.</li>`).join('')+'</ul>'}else out+='<p>Du ligger inom de förinställda budgetnivåerna för de registrerade kategorierna.</p>';if(prev){const changes=lines.filter(x=>x.delta!==null&&x.delta!==0).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3);out+='<p><strong>Jämfört med '+prev.month+':</strong></p><ul>'+changes.map(x=>`<li>${x.name}: ${x.delta>0?'ökade med ':'minskade med '}${fmt(Math.abs(x.delta))}.</li>`).join('')+'</ul>'} $('expenseAnalysis').innerHTML=out}
+$('history').innerHTML=h.length?h.slice().reverse().map(x=>`<div class="history-item"><strong>${x.month}</strong><br><span class="muted">Yilport ${fmt(x.y||0)} · Kriminalvården ${fmt(x.k||0)} · Sparande ${fmt(x.s||0)}</span>${x.expenses?'<br><span class="muted">Faktiska utgifter registrerade</span>':''}</div>`).join(''):'Ingen sparad historik ännu.'}
+function exportCSV(){const h=history();if(!h.length){alert('Det finns ingen historik att exportera.');return}const cols=['Månad','Yilport netto','Kriminalvården netto','Totalt sparande','Total inkomst',...categories.map(x=>x[0])];const rows=[cols,...h.map(x=>[x.month,x.y||0,x.k||0,x.s||0,x.totalIncome||((x.y||0)+(x.k||0)),...categories.map(c=>x.expenses?(x.expenses[c[0]]||0):'')])];const csv=rows.map(r=>r.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='min-loneplan-historik.csv';a.click();URL.revokeObjectURL(a.href)}
+function show(which){const plan=which==='plan';$('planPage').classList.toggle('hidden',!plan);$('overviewPage').classList.toggle('hidden',plan);$('tabPlan').classList.toggle('active',plan);$('tabOverview').classList.toggle('active',!plan);if(!plan)renderOverview()}
+$('tabPlan').onclick=()=>show('plan');$('tabOverview').onclick=()=>show('overview');$('save').onclick=saveMonth;$('csv').onclick=exportCSV;$('csv2').onclick=exportCSV;$('reset').onclick=()=>{if(confirm('Vill du radera all sparad historik på den här enheten?')){localStorage.removeItem('loneplan_history');renderOverview()}};['yilport','krim'].forEach(id=>$(id).addEventListener('input',calc));$('month').value=new Date().toISOString().slice(0,7);expenseUI();calc();renderOverview();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script></body></html>
